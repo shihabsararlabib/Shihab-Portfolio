@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth antialiased text-gray-100 bg-background">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Shihab Sarar Labib - Software Engineer & CS Student focused on scalable architectures, full-stack experiences, and machine learning.">
+    <title>Shihab Sarar Labib - Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#ffffff',
+                        background: '#0a0a0a',
+                        surface: '#121212',
+                        borderDark: '#333333'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::selection { background: #fff; color: #000; }
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.25);
+            transition: all 0.3s ease;
+        }
+        .text-outline:hover {
+            color: #fff;
+            -webkit-text-stroke: 0px transparent;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+        .project-img {
+            filter: grayscale(80%);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference text-white p-6 md:p-10 flex justify-between items-center pointer-events-none fade-up visible">
+        <a href="#" class="font-display font-bold text-xl tracking-tight pointer-events-auto">SSL.</a>
+        <div class="hidden md:flex gap-8 font-medium text-sm tracking-wide pointer-events-auto uppercase">
+            <a href="#work" class="hover:opacity-60 transition">Work</a>
+            <a href="#about" class="hover:opacity-60 transition">About</a>
+            <a href="mailto:labibshihab@gmail.com" class="hover:opacity-60 transition">Contact</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden pointer-events-auto text-2xl hover:opacity-60 transition" aria-label="Open Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-background z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center gap-8 font-display text-2xl uppercase text-white">
+        <button id="close-menu-btn" class="absolute top-6 right-6 p-6 text-2xl hover:opacity-60 transition" aria-label="Close Menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#work" class="mobile-link hover:text-gray-400 transition">Work</a>
+        <a href="#about" class="mobile-link hover:text-gray-400 transition">About</a>
+        <a href="mailto:labibshihab@gmail.com" class="mobile-link hover:text-gray-400 transition">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="min-h-[90vh] flex flex-col justify-center px-6 md:px-20 lg:px-32 max-w-[1400px] mx-auto pt-32 pb-20 mt-10">
+        <div class="fade-up">
+            <p class="text-sm md:text-base font-semibold text-gray-400 uppercase tracking-[0.2em] mb-6">Hello, I am</p>
+            <h1 class="font-display font-extrabold text-[12vw] leading-[0.9] tracking-tighter uppercase mb-6 text-brand">
+                Shihab<br>
+                <span class="text-outline">Sarar Labib</span>
+            </h1>
+            <div class="max-w-2xl mt-12 grid grid-cols-1 md:grid-cols-2 gap-10">
+                <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed">
+                    A Software Engineer & CS Student focused on scalable architectures, full-stack experiences, and machine learning.
+                </p>
+                <div class="flex flex-col gap-4">
+                    <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Capabilities</p>
+                    <p class="text-sm text-gray-300 font-medium leading-relaxed">
+                        Python, Go, Java, TS/JS<br>
+                        Django, React, Express, Node.js<br>
+                        MongoDB, PostgreSQL, MySQL<br>
+                        Docker, Linux, OCI Cloud
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-6 md:left-20 fade-up">
+            <div class="w-[1px] h-16 bg-gray-800 overflow-hidden relative">
+                <div class="w-full h-1/2 bg-white absolute top-0 animate-[bounce_2s_infinite]"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Selected Work -->
+    <section id="work" class="py-32 px-6 md:px-20 lg:px-32 bg-surface">
+        <div class="max-w-[1400px] mx-auto fade-up">
+            <div class="flex items-center gap-6 mb-20">
+                <h2 class="font-display font-bold text-4xl md:text-6xl tracking-tight text-white">Selected Work</h2>
+                <div class="h-[2px] bg-brand flex-1 opacity-20"></div>
+            </div>
+
+            <div class="space-y-32">
+                <!-- Project 1 -->
+                <article class="project-card group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center fade-up">
+                    <div class="lg:col-span-7 rounded-2xl overflow-hidden aspect-[4/3] bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070" 
+                             alt="Data Dashboard" class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-4 border-b border-gray-800 pb-4 inline-block w-max">2024</p>
+                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-6 text-white">FinTrack</h3>
+                        <p class="text-gray-400 text-lg font-light mb-8 leading-relaxed">
+                            A zero-dependency full-stack personal finance dashboard. Custom HTML5 Canvas charts, drag-and-drop CSV imports, and built completely from scratch using a robust Go backend and Vanilla JS.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-10">
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Golang</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">JavaScript (ESM)</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">REST APIs</span>
+                        </div>
+                        <a href="https://github.com/shihabsararlabib" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wider hover:gap-5 transition-all text-white">
+                            View Source <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center fade-up">
+                    <div class="lg:col-span-5 lg:order-1 order-2 flex flex-col justify-center">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-4 border-b border-gray-800 pb-4 inline-block w-max">2024</p>
+                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-6 text-white">EventShield</h3>
+                        <p class="text-gray-400 text-lg font-light mb-8 leading-relaxed">
+                            A highly secure MERN stack event management platform. Implemented RSA-2048 and ECC from scratch with HMAC-SHA256 and TOTP 2FA, enforcing strict per-user key lifecycles.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-10">
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">React</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Node.js</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Cryptography</span>
+                        </div>
+                        <a href="https://github.com/shihabsararlabib" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wider hover:gap-5 transition-all text-white">
+                            View Source <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="lg:col-span-7 lg:order-2 order-1 rounded-2xl overflow-hidden aspect-[4/3] bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&q=80&w=2070" 
+                             alt="Security Concept" class="project-img w-full h-full object-cover">
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center fade-up">
+                    <div class="lg:col-span-7 rounded-2xl overflow-hidden aspect-[4/3] bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&q=80&w=2088" 
+                             alt="Code on Screen" class="project-img w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-4 border-b border-gray-800 pb-4 inline-block w-max">2024</p>
+                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-6 text-white">Task Manager API</h3>
+                        <p class="text-gray-400 text-lg font-light mb-8 leading-relaxed">
+                            Production-grade RESTful system using Go 1.22. Features layered architecture, PostgreSQL via pgx, JWT-auth short/long living tokens, and Docker Compose deployment handling.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-10">
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Go</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">PostgreSQL</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Docker</span>
+                        </div>
+                        <a href="https://github.com/shihabsararlabib" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wider hover:gap-5 transition-all text-white">
+                            View Source <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center fade-up">
+                    <div class="lg:col-span-5 lg:order-1 order-2 flex flex-col justify-center">
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-4 border-b border-gray-800 pb-4 inline-block w-max">2023</p>
+                        <h3 class="font-display text-3xl md:text-5xl font-bold mb-6 text-white">Music Generation AI</h3>
+                        <p class="text-gray-400 text-lg font-light mb-8 leading-relaxed">
+                            Trained LSTM autoencoders, VAE, and Transformers on MIDI data. Applied RLHF fine-tuning via human surveys for coherent, creative music generation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-10">
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Python</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">Transformers</span>
+                            <span class="px-4 py-2 border border-gray-800 rounded-full text-xs font-medium text-gray-400 border-opacity-50">RLHF</span>
+                        </div>
+                        <a href="https://github.com/shihabsararlabib" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-wider hover:gap-5 transition-all text-white">
+                            View Source <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="lg:col-span-7 lg:order-2 order-1 rounded-2xl overflow-hidden aspect-[4/3] bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&q=80&w=2070" 
+                             alt="Music AI Concept" class="project-img w-full h-full object-cover">
+                    </div>
+                </article>
+            </div>
+            
+            <div class="mt-32 border-t border-gray-800 pt-16 grid grid-cols-1 md:grid-cols-3 gap-8 fade-up">
+                <!-- Minor Projects List -->
+                <div>
+                    <h4 class="font-display font-semibold text-xl mb-2 text-white">BRACU Flex</h4>
+                    <p class="text-gray-500 text-sm">Netflix-style Django platform.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-semibold text-xl mb-2 text-white">Pet Verse</h4>
+                    <p class="text-gray-500 text-sm">MERN Pet adoption community.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-semibold text-xl mb-2 text-white">Gustavo's Gelato</h4>
+                    <p class="text-gray-500 text-sm">Django e-commerce site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details / About & Experience -->
+    <section id="about" class="py-32 px-6 md:px-20 lg:px-32 max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="fade-up">
+                <h2 class="font-display font-bold text-4xl mb-12 text-white">Experience & Education</h2>
+                <div class="space-y-12">
+                    <div class="relative pl-6 border-l border-gray-800">
+                        <div class="absolute w-3 h-3 bg-white rounded-full -left-[6px] top-2"></div>
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Jan 2025 - Present</p>
+                        <h4 class="font-display text-2xl font-semibold mb-2 text-white">Undergraduate Researcher</h4>
+                        <p class="text-gray-300 font-medium mb-3">BRAC University</p>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            Developing a lightweight real-time American road sign detection CV model for moving vehicles. Optimizing inference speeds for resource-constrained embedded systems with complex weather augmentations.
+                        </p>
+                    </div>
+                    <div class="relative pl-6 border-l border-gray-800">
+                        <div class="absolute w-3 h-3 bg-gray-600 rounded-full -left-[6px] top-2"></div>
+                        <p class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">2022 - Present</p>
+                        <h4 class="font-display text-2xl font-semibold mb-2 text-white">B.Sc. Computer Science</h4>
+                        <p class="text-gray-300 font-medium mb-3">BRAC University • Dhaka</p>
+                        <p class="text-gray-500 leading-relaxed font-light">
+                            Current GPA: 3.08/4.0. Solid foundation in data structures, algorithms, AI foundations, and system architecture.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fade-up">
+                <h2 class="font-display font-bold text-4xl mb-12 text-white">Certifications & Leadership</h2>
+                <ul class="space-y-6 mb-16">
+                    <li class="p-6 border border-gray-800 border-opacity-50 bg-surface rounded-xl flex items-center justify-between group hover:border-gray-600 transition-colors">
+                        <div>
+                            <h5 class="font-semibold text-lg text-white">OCI Developer Professional</h5>
+                            <p class="text-sm text-gray-500">Oracle Cloud Infrastructure</p>
+                        </div>
+                        <span class="text-gray-600 group-hover:text-white transition">2025</span>
+                    </li>
+                    <li class="p-6 border border-gray-800 border-opacity-50 bg-surface rounded-xl flex items-center justify-between group hover:border-gray-600 transition-colors">
+                        <div>
+                            <h5 class="font-semibold text-lg text-white">OCI Data Science Professional</h5>
+                            <p class="text-sm text-gray-500">Oracle Cloud Infrastructure</p>
+                        </div>
+                        <span class="text-gray-600 group-hover:text-white transition">2025</span>
+                    </li>
+                    <li class="p-6 border border-gray-800 border-opacity-50 bg-surface rounded-xl flex items-center justify-between group hover:border-gray-600 transition-colors">
+                        <div>
+                            <h5 class="font-semibold text-lg text-white">HR Executive, Chess Club</h5>
+                            <p class="text-sm text-gray-500">BRAC University</p>
+                        </div>
+                        <span class="text-gray-600 group-hover:text-white transition">2022</span>
+                    </li>
+                </ul>
+
+                <h3 class="font-display font-bold text-2xl mb-6 text-white">Let's Connect</h3>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8">
+                    <img src="profile.jpg" alt="Shihab Sarar Labib" class="w-32 h-32 rounded-full object-cover border-4 border-gray-800 shadow-2xl grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex gap-4">
+                        <a href="https://linkedin.com/in/shihabsararlabib" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-14 h-14 rounded-full bg-surface border border-gray-800 flex items-center justify-center text-xl text-white hover:bg-white hover:text-black transition-all transform hover:-translate-y-1">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:labibshihab@gmail.com" aria-label="Email" class="w-14 h-14 rounded-full bg-surface border border-gray-800 flex items-center justify-center text-xl text-white hover:bg-white hover:text-black transition-all transform hover:-translate-y-1">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/shihabsararlabib" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-14 h-14 rounded-full bg-surface border border-gray-800 flex items-center justify-center text-xl text-white hover:bg-white hover:text-black transition-all transform hover:-translate-y-1">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center text-gray-500 border-t border-gray-800 font-light text-sm bg-surface">
+        <p>&copy; 2026 Shihab Sarar Labib. Selected Works.</p>
+    </footer>
+
+    <!-- Animations Script -->
+    <script>
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.fade-up').forEach((el) => {
+            if (!el.classList.contains('visible')) {
+                observer.observe(el);
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        if(mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+        if(closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+    </script>
+</body>
+</html>
